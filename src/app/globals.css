@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #f4f6f8;
+  color: #333333;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+
+:focus-visible {
+  outline: 2px solid #0056b3;
+  outline-offset: 2px;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-bold tracking-tight transition-all duration-150 disabled:opacity-50 disabled:pointer-events-none active:scale-[0.98];
+  }
+  .btn-primary {
+    @apply btn bg-gold text-navy shadow-soft hover:bg-gold-dark hover:-translate-y-0.5 hover:shadow-lift;
+  }
+  .btn-secondary {
+    @apply btn bg-navy text-gold shadow-soft hover:bg-navy-dark hover:-translate-y-0.5 hover:shadow-lift;
+  }
+  .btn-outline {
+    @apply btn border-2 border-navy text-navy bg-white hover:bg-navy hover:text-gold hover:-translate-y-0.5;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-navy hover:bg-navy/5;
+  }
+  .btn-danger {
+    @apply btn bg-danger text-white shadow-soft hover:opacity-90 hover:-translate-y-0.5;
+  }
+  .btn-sm {
+    @apply !px-3 !py-1.5 text-xs;
+  }
+  .btn-icon {
+    @apply inline-flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg transition-colors;
+  }
+
+  .input {
+    @apply w-full rounded-md border border-gray-300 bg-white px-3 py-2.5 text-sm text-ink outline-none transition-colors focus:border-navy focus:ring-1 focus:ring-navy;
+  }
+  .label {
+    @apply mb-1 block text-xs font-bold uppercase tracking-wide text-navy;
+  }
+
+  .card {
+    @apply rounded-xl bg-white p-6 shadow-card border border-gray-100;
+  }
+  .card-hover {
+    @apply transition-all duration-200 hover:-translate-y-1 hover:shadow-lift;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold;
+  }
+
+  .section {
+    @apply mx-auto max-w-6xl px-6;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-white px-3.5 py-1.5 text-xs font-bold text-navy transition-colors hover:border-navy;
+  }
+  .pill-active {
+    @apply border-navy bg-navy text-gold hover:border-navy;
+  }
+
+  .progress-track {
+    @apply h-1.5 w-full overflow-hidden rounded-full bg-gray-100;
+  }
+  .progress-fill {
+    @apply h-full rounded-full bg-gold-gradient transition-all duration-500;
+  }
+
+  .skeleton {
+    @apply animate-shimmer rounded bg-gray-100 bg-[linear-gradient(110deg,#f3f4f6,45%,#e5e7eb,55%,#f3f4f6)] bg-[length:200%_100%];
+  }
+}
