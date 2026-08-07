@@ -1,0 +1,76 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// SQLite has no native enum type, so these are documented here and
+// enforced as plain strings in the schema below:
+//   Role:            ATTENDEE | ORGANIZER | ADMIN
+//   OrganizerStatus: NONE | PENDING | APPROVED | REJECTED
+//   EventStatus:     DRAFT | PUBLISHED | CANCELLED
+//   OrderStatus:     PENDING | PAID | FAILED
+
+model User {
+  id              String   @id @default(cuid())
+  name            String
+  email           String   @unique
+  passwordHash    String
+  role            String   @default("ATTENDEE")
+  organizerStatus String   @default("NONE")
+  organizerPitch  String? // what they told us when applying
+  createdAt       DateTime @default(now())
+
+  events Event[]
+  orders Order[]
+  tickets Ticket[]
+}
+
+model Event {
+  id          String      @id @default(cuid())
+  organizerId String
+  organizer   User        @relation(fields: [organizerId], references: [id])
+  title       String
+  description String
+  venue       String
+  startsAt    DateTime
+  priceCents  Int // 0 = free event
+  capacity    Int
+  ticketsSold Int      @default(0)
+  status      String   @default("PUBLISHED")
+  createdAt   DateTime @default(now())
+
+  orders  Order[]
+  tickets Ticket[]
+}
+
+model Order {
+  id              String      @id @default(cuid())
+  userId          String
+  user            User        @relation(fields: [userId], references: [id])
+  eventId         String
+  event           Event       @relation(fields: [eventId], references: [id])
+  stripeSessionId String?  @unique
+  amountCents     Int
+  status          String   @default("PENDING")
+  createdAt       DateTime @default(now())
+
+  ticket Ticket?
+}
+
+model Ticket {
+  id           String    @id @default(cuid())
+  orderId      String    @unique
+  order        Order     @relation(fields: [orderId], references: [id])
+  eventId      String
+  event        Event     @relation(fields: [eventId], references: [id])
+  userId       String
+  user         User      @relation(fields: [userId], references: [id])
+  code         String    @unique // ticketId + "." + HMAC signature, what the QR encodes
+  checkedInAt  DateTime?
+  checkedInBy  String? // organizer/admin userId who scanned it
+  createdAt    DateTime  @default(now())
+}
